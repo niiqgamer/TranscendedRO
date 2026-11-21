@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web-server",
+      "runtimeExecutable": "C:/Users/nique/OneDrive/Documents/GitHub/TranscendedRO/web-server.exe",
+      "runtimeArgs": [],
+      "port": 8888
+    }
+  ]
+}
