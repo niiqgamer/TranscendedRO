@@ -63,18 +63,23 @@ OnGiveItem:
 			end;
 	}
 	mes "Input Amount.";
-	mes "1 - 5000 ea.";
-	input $@amount;
-	if (.@item_amount <= 0) {
-		.@item_amount = 1;
-	} else if (.@item_amount > 5000) {
-		.@item_amount = 5000;
+	mes "1 - 5000 ea. (0 = cancel)";
+	while (1) {
+		input $@amount;
+		if ($@amount == 0) {
+			mes "Cancelled.";
+			close;
+		}
+		if ($@amount >= 1 && $@amount <= 5000)
+			break;
+		mes "^FF0000Invalid amount. Please enter 1 - 5000, or 0 to cancel.^000000";
 	}
 	$@total_received = 0;
+	$@gm_name$ = strcharinfo(0);
 	addrid(0);
 	getitem $@item,$@amount;
 	$@total_received++;
-	message strcharinfo(0),"[System]: You received ["+ $@amount + "x "+ getitemname($@item) +"] from GM.";
+	message strcharinfo(0),"[System]: You received ["+ $@amount + "x "+ getitemname($@item) +"] from GM [" + $@gm_name$ + "].";
 	if (getcharid(3) == .@gm_id) {
 		sleep2 100; 
 		dispbottom "^FFFF00[Report]: Successfully gave item(s) to [" + $@total_received + "] character(s).^000000";
