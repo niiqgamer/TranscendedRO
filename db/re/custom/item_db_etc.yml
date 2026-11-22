@@ -1543,6 +1543,11 @@ Body:
     Name: "SP Gain Token [10]"
     Type: Etc
     Weight: 0
+  - Id: 9990011
+    AegisName: Greed_Token
+    Name: "Greed Token"
+    Type: Etc
+    Weight: 0
   - Id: 315362
     AegisName: Orrivane_Enc_BO
     Name: "Orrivane Orb (Biolo)"
